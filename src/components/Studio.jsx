@@ -216,13 +216,6 @@ export default function Studio({ assets, onHome }) {
     if (!res) download();
   };
 
-  const publicLink = async () => {
-    const res = await mintLink();
-    if (!res) return say('Public links need the deployed version — download works right now.', 'warn');
-    const ok = await copyText(res.pageUrl);
-    say(ok ? 'Public link copied to your clipboard.' : 'Link ready — copy it from the box below.');
-  };
-
   const sheetShare = async () => {
     try {
       const blob = await exportBlob();
@@ -384,11 +377,8 @@ export default function Studio({ assets, onHome }) {
               <button type="button" className="cta primary" onClick={download}>
                 <Icon name="download" /> Download PNG
               </button>
-              <button type="button" className="cta x" onClick={shareToX}>
-                <Icon name="x" /> Share to X
-              </button>
-              <button type="button" className="cta ghost" onClick={publicLink} disabled={linking}>
-                <Icon name="link" /> {linking ? 'Minting…' : link ? 'Copy public link' : 'Public link'}
+              <button type="button" className="cta x" onClick={shareToX} disabled={linking}>
+                <Icon name="x" /> {linking ? 'Preparing…' : 'Share to X'}
               </button>
               {canShareFiles() && (
                 <button type="button" className="cta ghost" onClick={sheetShare}>
