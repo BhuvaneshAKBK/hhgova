@@ -287,12 +287,11 @@ p { text-wrap: pretty; }
 .cue-line { width: 1px; height: 34px; background: linear-gradient(var(--yellow), transparent); animation: cue-drop 2.1s ease-in-out infinite; }
 @keyframes cue-drop { 0%, 100% { transform: scaleY(.4); opacity: .5; transform-origin: top; } 50% { transform: scaleY(1); opacity: 1; transform-origin: top; } }
 
-/* The trees asset is very wide, so at 100% width it grows to ~1000px tall on a
-   desktop. Cap the height and crop to the bottom so it stays a silhouette. */
+/* Full-width so the whole palm — crown included — reads in the background.
+   Cropping the height chopped the tops off and left only undergrowth. */
 .hero-trees {
   position: absolute; left: 0; right: 0; bottom: 0; width: 100%; z-index: -1;
-  max-height: min(34vh, 300px); object-fit: cover; object-position: 50% 100%;
-  opacity: .3; pointer-events: none;
+  opacity: .34; pointer-events: none;
 }
 
 /* ===========================================================================
