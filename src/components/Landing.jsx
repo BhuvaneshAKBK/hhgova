@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ASSETS, EVENT, HASHTAG, HOW_STEPS, TIMELINE } from '../lib/brand.js';
+import { ASSETS, EVENT, HASHTAG, HOW_STEPS, STATIONS } from '../lib/brand.js';
 import { FORMATS, renderCard } from '../lib/cardRender.js';
 import { makeCardData } from '../lib/generate.js';
 import { CountUp, Lamp, Marquee, Oscilloscope, Reveal, useInView } from './ui.jsx';
@@ -7,7 +7,7 @@ import Icon from './Icon.jsx';
 
 const TICKER = [
   HASHTAG, '247 SEATS', '28–31 OCT 2026', 'GOA · INDIA', 'LESS NOISE. MORE SIGNAL.',
-  'OPEN TRIALS ARE LIVE', 'NO LOGIN', 'BUILD · SHIP · LAUNCH',
+  'NOW ON AIR', 'NO LOGIN', 'BUILD · SHIP · LAUNCH',
 ];
 
 const SAMPLES = [
@@ -100,7 +100,7 @@ function Hero({ onStart }) {
 
 // A radio dial that drifts past forever.
 function StationStrip() {
-  const stations = TIMELINE.map((t) => `${t.freq}  ${t.phase.toUpperCase()}`);
+  const stations = STATIONS.map((s) => `${s.freq}  ${s.name.toUpperCase()}`);
   return (
     <div className="station-strip" aria-hidden="true">
       <div className="ss-window">
@@ -222,8 +222,8 @@ function FinalCta({ onStart }) {
         <Lamp label="ON AIR" />
         <h2>Ten seconds from photo to post.</h2>
         <p>
-          No login, no signup, no queue. Tune your frequency, download the PNG, mint a public link and
-          post it with {HASHTAG}.
+          No login, no signup, no queue. Tune your frequency, download the PNG and post it with
+          {HASHTAG} — the caption is already written.
         </p>
         <button type="button" className="cta primary big" onClick={onStart}>
           <Icon name="signal" /> Start tuning
@@ -240,8 +240,8 @@ function Footer() {
       <div className="ftr-inner">
         <img className="ftr-studio" src={ASSETS.studio} alt="2:47PM Studio" />
         <p className="ftr-copy">
-          © 2026 Hacker House Goa. Built for the Open Trials.<br />
-          <span>An unofficial fan-made tool for the {HASHTAG} task.</span>
+          Less Noise. More Signal. · {EVENT.dates} · {EVENT.location}<br />
+          <span>An unofficial fan-made tool. Brand marks belong to Hacker House Goa.</span>
         </p>
         <div className="ftr-links">
           <a href={EVENT.siteUrl} target="_blank" rel="noopener noreferrer">{EVENT.site}</a>

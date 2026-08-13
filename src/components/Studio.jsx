@@ -311,7 +311,7 @@ export default function Studio({ assets, onHome }) {
 
           <p className="privacy">
             <Icon name="lock" size={16} />
-            Composited on your device. Nothing is uploaded until you tap Share or Public link.
+            Composited on your device. Nothing is uploaded until you tap Share.
           </p>
         </section>
 
@@ -407,7 +407,7 @@ export default function Studio({ assets, onHome }) {
           )}
 
           <p className="deck-foot">
-            Caption is pre-filled with <b>{HASHTAG}</b> — the submission is invalid without it.
+            Caption is pre-filled with <b>{HASHTAG}</b>, ready to post.
             <span>{EVENT.dates} · {EVENT.location}</span>
           </p>
         </section>

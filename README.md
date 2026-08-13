@@ -1,6 +1,6 @@
 # hhgova — HH Goa 2026 Signal Tuner
 
-A browser-only **Frame / ID Card generator** for the Hacker House Goa 2026 Open Trial.
+A browser-only **Frame / ID Card generator** for Hacker House Goa 2026.
 Drop in a photo, tune the dial from **NOISE** to **SIGNAL**, and get a branded graphic back in
 about ten seconds — no login, no signup, no upload queue.
 
@@ -28,7 +28,7 @@ Solo cards or a **team frame** for up to three builders on one graphic.
 ## How it works
 
 - **Everything is composited client-side** on a `<canvas>`. Your photo never leaves the device
-  unless you explicitly tap *Share to X* or *Public link*.
+  unless you explicitly tap *Share to X*.
 - **Real photos, not pre-cropped ones.** Portrait, landscape, square and wildly off-centre all
   cover-fit into the dial, with drag-to-pan, pinch/wheel/knob zoom and keyboard nudges.
 - **HEIC from iPhone** is decoded natively where the browser can (Safari), and only then falls back
@@ -41,13 +41,10 @@ Solo cards or a **team frame** for up to three builders on one graphic.
 ## Share flow
 
 1. **Download PNG** — a real image file, straight from the canvas.
-2. **Share to X** — mints a public link, then opens an intent with the caption and `#FrameInGoa`
-   pre-filled so the tweet unfurls with the actual card.
-3. **Public link** — `/c/<id>`, a share page whose Open Graph and Twitter tags point at the stored
-   PNG. Copy it, send it anywhere; the preview shows the real graphic, not a blank thumbnail.
-4. **Share sheet** — the native `navigator.share` file sheet, on devices that support it.
-
-> A submission for this trial is invalid if the X post does not contain `#FrameInGoa`.
+2. **Share to X** — stores the card, then opens an intent with the caption and `#FrameInGoa`
+   pre-filled. The attached `/c/<id>` page carries Open Graph and Twitter tags pointing at that
+   stored PNG, so the post unfurls with the real graphic instead of a blank thumbnail.
+3. **Share sheet** — the native `navigator.share` file sheet, on devices that support it.
 
 ## Run it
 
@@ -63,7 +60,7 @@ npm run preview    # serve the production build
 The repo root **is** the app, so no Root Directory override is needed. `vercel.json` handles the SPA
 rewrite plus the `/c/:id` → `/api/view` share route.
 
-Public links need Vercel Blob. Add the integration (or set the env var) so both functions can see:
+The shareable `/c/<id>` pages need Vercel Blob. Add the integration (or set the env var) so both functions can see:
 
 ```
 BLOB_READ_WRITE_TOKEN=vercel_blob_rw_...
@@ -84,7 +81,7 @@ src/
     cardRender.js the canvas engine: badge + circular-frame layouts, text fitting
     generate.js   deterministic frequency / call sign / title / licence / waveform
     loadImage.js  HEIC, EXIF orientation, downscaling
-    share.js      X intent, public link, native share, clipboard, download
+    share.js      X intent, share-page minting, native share, clipboard, download
   components/
     Landing.jsx   hero, live sample cards, signal path
     Studio.jsx    the console + the deck (preview, generate, export, share)
@@ -101,5 +98,5 @@ Fluid `clamp()` type and `dvh`/safe-area handling from 320px phones to ultrawide
 
 ---
 
-An unofficial, fan-made tool built for the `#FrameInGoa` Open Trial task.
+An unofficial, fan-made tool for the `#FrameInGoa` campaign.
 Brand marks and illustrations belong to Hacker House Goa / 2:47PM Studio.

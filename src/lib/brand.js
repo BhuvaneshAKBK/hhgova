@@ -1,8 +1,5 @@
 // HH Goa 2026 brand + content system.
-// Palette sampled from the official Selection Criteria PDF / hhgoa.com.
-// Copy in TIMELINE / RULES / CRITERIA is taken from "The Road to 247" (Selection
-// Framework) and the Frame / ID Card Generator task brief so the landing page
-// states the real event facts, not invented ones.
+// Palette and type sampled from the official brand material / hhgoa.com.
 
 export const COLORS = {
   green: '#0B6839',      // forest green — primary surface
@@ -23,8 +20,7 @@ export const FONTS = {
   mono: `'DM Mono', 'Courier New', ui-monospace, monospace`, // LCD readout
 };
 
-// Verbatim share caption from the task spec (§7). Hashtag is mandatory: a
-// submission without #FrameInGoa in the X post is treated as invalid.
+// Pre-filled caption for the X intent. The hashtag always travels with it.
 export const SHARE_CAPTION =
   'Tuned all the way to SIGNAL 📻 My HH Goa 2026 frequency is locked in. See you on the sand, 28–31 Oct. #FrameInGoa';
 
@@ -40,39 +36,17 @@ export const EVENT = {
   studio: '2:47PM STUDIO',
   site: 'hhgoa.com',
   siteUrl: 'https://hhgoa.com/',
-  submitForm: 'https://forms.gle/jM5hTaGvsrfEfixPA',
-  // 11:59 pm, 13 Aug 2026 IST — the shortlisting-task deadline.
-  deadlineISO: '2026-08-13T23:59:00+05:30',
 };
 
-// Station names for the hero's drifting dial — the real Open Trials timeline,
-// used as radio stations rather than as a content section.
-export const TIMELINE = [
-  {
-    phase: 'Open Trials',
-    when: 'August 2026',
-    freq: '88.5',
-    purpose: 'Skill-based challenges open to everyone. Tasks open one by one, each with its own deadline and its own set of in-person seats.',
-    now: true,
-  },
-  {
-    phase: 'Partner Trials',
-    when: 'September 2026',
-    freq: '94.2',
-    purpose: 'Tasks shaped around specific partners, so each partner arrives at the residency with builders matched to what they care about.',
-  },
-  {
-    phase: 'RSVP & Stake',
-    when: 'Late September',
-    freq: '101.4',
-    purpose: 'Selection is not a seat. In the last week of September every member of a team confirms by staking — that locks the seat.',
-  },
-  {
-    phase: 'Residency',
-    when: '28–31 October 2026',
-    freq: '107.9',
-    purpose: '247 builders come together on the sand in Goa to build, ship and launch.',
-  },
+// Decorative station names for the hero's drifting dial. Invented call-outs, not
+// event programming — they exist so the dial has something to sweep past.
+export const STATIONS = [
+  { freq: '88.5', name: 'Signal Chasers' },
+  { freq: '92.7', name: 'Barefoot Builders' },
+  { freq: '96.1', name: 'Sunset Sessions' },
+  { freq: '101.4', name: 'Beach Shack FM' },
+  { freq: '104.7', name: 'Midnight Shippers' },
+  { freq: '107.9', name: 'Less Noise Radio' },
 ];
 
 // ---- This tool -------------------------------------------------------------
@@ -92,7 +66,7 @@ export const HOW_STEPS = [
   {
     kicker: 'STEP THREE',
     title: 'Go on air',
-    body: 'Download the PNG, grab a public link, or fire it straight at X with the caption and #FrameInGoa already written in.',
+    body: 'Download the PNG, or fire it straight at X with the caption and #FrameInGoa already written in — the link preview carries your real card.',
     lamp: 'ON AIR',
   },
 ];
