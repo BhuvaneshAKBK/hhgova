@@ -586,8 +586,15 @@ p { text-wrap: pretty; }
 .preview-empty { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .8rem; font-size: var(--t-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
 .preview-empty .icon { color: var(--yellow); }
 
-.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-.actions .cta { flex: 1 1 auto; min-width: 46%; }
+/* A grid, not wrapped flex: flex-grow gave every row its own widths, so the
+   button edges never lined up. An odd last button spans the full width. */
+.actions { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+/* labels may wrap rather than get clipped by the pill's overflow:hidden */
+.actions .cta { width: 100%; white-space: normal; text-align: center; }
+@media (min-width: 480px) {
+  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .actions .cta:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .link-box { border: 1px solid rgba(255, 225, 0, .35); border-radius: var(--r-lg); background: rgba(255, 225, 0, .07); padding: clamp(.9rem, 2.4vw, 1.2rem); }
 .lb-label { display: flex; align-items: center; gap: .45rem; font-size: var(--t-micro); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); font-weight: 700; }
@@ -664,9 +671,6 @@ p { text-wrap: pretty; }
   .hero-stats { grid-template-columns: repeat(4, 1fr); }
 }
 
-@media (min-width: 760px) {
-  .actions .cta { min-width: auto; }
-}
 
 @media (min-width: 980px) {
   .studio-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
